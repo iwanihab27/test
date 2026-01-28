@@ -34,9 +34,6 @@ sample_data = [
 
 with SessionLocal() as session:
     for line in sample_data:
-        # Option 1: real embedding from OpenAI
-        # embedding = get_embedding(line)
-        # Option 2: random embedding for testing
         embedding = [random.random() for _ in range(1536)]
         session.add(Knowledge(content=line, embedding=embedding))
     session.commit()
